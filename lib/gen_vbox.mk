@@ -21,7 +21,7 @@ $(call mk_include_guard,vm_lib_gen_vbox)
 			$(call _def_value,$(vm)-src-image,$(vm).vmdk)))
 # generate random UUID & MAC
 -vbox-machine-uuid = $(shell uuidgen)
--vbox-mac-addr = $(shell printf '080027%02X%02X%02X\n' $$[RANDOM%256] $$[RANDOM%256] $$[RANDOM%256])
+-vbox-mac-addr = $(shell printf '080027%s\n' "$$(tr -dc '0-9A-F' < /dev/urandom | head -c 6)")
 
 define vbox-prj-template=
 <?xml version="1.0"?>
