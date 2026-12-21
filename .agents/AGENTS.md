@@ -34,6 +34,7 @@ lib/                  make helpers
   arch.mk             ARCH / ARCH_SUFFIX / ARCH_ALT + EFI firmware detection
   qemu_debug.mk       HEADLESS, QEMU_MONITOR, QEMU_SERIAL, DEBUG_CONSOLE
   gen_vbox.mk gen_vmware.mk gen_vm_combo.mk   export rules (for `<vm>-type = vm-combo`)
+  gen_run_qemu.mk       qemu runner rules (for `<vm>-type = run-qemu`: run-qemu.sh next to the image)
   zerofree.mk         vm_zerofree_rule macro → <vm>_compact / <vm>_zerofree
   inc_all.mk          includes arch + all bases + all layers + combo + zerofree
 base/                 base (ISO install) images
@@ -63,6 +64,10 @@ scripts/              bash provisioning framework, rsynced into /opt/vm-scripts
                       kernel-cmdline.sh, ssh-authorized-keys.sh)
 docs/Debugging.md     console/VNC/serial/monitor debugging recipes
 utils/zerofree.sh     image compaction helper used by lib/zerofree.mk
+utils/run-qemu.sh       standalone qemu runner for built images (template copied
+                      next to a qcow2 by `<vm>-type = run-qemu` targets; configurable
+                      via header vars / run-qemu.conf / env / CLI, `--readonly`
+                      boots with a discarded temporary overlay)
 example/              working template project (see its Makefile)
 ```
 
@@ -171,6 +176,11 @@ modeled on `layers/full-featured/build.mk` (which extends
 `VM_ALL_LAYERS` in `layers/inc_all.mk`, then wire it in a Makefile with
 `$(call vm_new_layer_<name>,<vm>)` + `<vm>-script-dirs` + `<vm>-copy-scripts`,
 and add `<vm>` to `build-vms` after its `src-from`.
+
+**QEMU runner for a built image**: add a `build-vms` entry with `<run>-type = run-qemu`
+and `<run>-src-from = <vm>` (see `run-main` in `example/Makefile`); `make <run>`
+copies `utils/run-qemu.sh` + a generated `run-qemu.conf` into the image's directory.
+`make <run>_clean` removes only those two files, never the image.
 
 **New base distro**: `base/<distro>/` with `build.mk` (mirror `base/arch` for a
 custom shell installer, `base/debian` otherwise), `<distro>.pkr.hcl` declaring

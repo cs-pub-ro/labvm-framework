@@ -73,9 +73,17 @@ full_cloud-copy-scripts += $(abspath ./cloud/script-overrides)/
 # use `make full_cloud_compact` to run zerofree on its image
 full_cloud-extra-rules += $(vm_zerofree_rule)
 
+# generates a standalone run-qemu.sh + run-qemu.conf next to main's qcow2
+# (boots the image directly with qemu, no packer)
+run-main-type = run-qemu
+run-main-name = $(vm-prefix)_main
+run-main-src-from = main
+# uncomment to boot the image read-only (temporary overlay) by default:
+#run-main-run-qemu-readonly = 1
+
 # List of targets to generate rules for (note: must manually order them
 # topologically, i.e. build dependencies before their targets)
-build-vms = base main full exported full_cloud xfce
+build-vms = base main full exported full_cloud xfce run-main
 
 $(call vm_eval_all_rules)
 
