@@ -1,0 +1,14 @@
+---
+- name: Example Ansible playbook
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+
+  tasks:
+    - name: Write the example marker file
+      ansible.builtin.copy:
+        content: "Ansible provisioning works!\n"
+        dest: /etc/ansible-example.txt
+        mode: "0644"
