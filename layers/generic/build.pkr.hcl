@@ -46,7 +46,7 @@ locals {
     "VM_SCRIPTS_DIR=${local.scripts_dir}",
     "VM_AUTHORIZED_KEYS=${basename(var.vm_authorized_keys)}"
   ], var.vm_extra_envs)
-  sudo = "{{.Vars}} sudo -E -S bash -e '{{.Path}}'"
+  sudo = "sudo -S env {{.Vars}} bash -e '{{.Path}}'"
   provision_init = "set -e; source $VM_SCRIPTS_DIR/lib/base.sh; @import 'vmrunner';"
   prepare_dirs = (var.vm_prepare_dirs != "" ? var.vm_prepare_dirs : var.vm_prepare_dir)
 }

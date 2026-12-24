@@ -111,7 +111,7 @@ contents**; later entries overwrite earlier ones).
 
 Generic-layer VM, two shell steps, each starting with
 `set -e; source $VM_SCRIPTS_DIR/lib/base.sh; @import 'vmrunner';` and running as
-`sudo -E -S bash -e '{{.Path}}'` with `DEBUG`, `VM_DEBUG`, `VM_SCRIPTS_DIR`,
+`sudo -S env {{.Vars}} bash -e '{{.Path}}'` with `DEBUG`, `VM_DEBUG`, `VM_SCRIPTS_DIR`,
 `VM_AUTHORIZED_KEYS` + `<vm>-extra-envs` exported:
 
 ```sh

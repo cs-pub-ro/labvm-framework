@@ -39,7 +39,7 @@ locals {
     "DEBUG=${var.vm_debug}", "VM_DEBUG=${var.vm_debug}",
     "VM_SCRIPTS_DIR=${local.scripts_dir}",
   ]
-  sudo = "{{.Vars}} sudo -E -S bash -e '{{.Path}}'"
+  sudo = "sudo -S env {{.Vars}} bash -e '{{.Path}}'"
   provision_init = "set -e; source $VM_SCRIPTS_DIR/lib/base.sh; @import 'vmrunner';"
   prepare_dirs = (var.vm_prepare_dirs != "" ? var.vm_prepare_dirs : var.vm_prepare_dir)
 }
