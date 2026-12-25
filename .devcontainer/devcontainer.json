@@ -1,20 +1,8 @@
 {
-	"name": "labvm-framework",
-	"build": {
-		"dockerfile": "Dockerfile"
-	},
-	// host KVM passthrough (Linux host only)
-	"runArgs": [
-		"--device", "/dev/kvm"
-	],
-	"mounts": [
-		"source=${localEnv:BUILD_DIR:~/.cache/packer},target=${localEnv:BUILD_DIR:~/.cache/packer},type=bind",
-		"source=${localEnv:BASE_ISO_DIR:~/Downloads/iso},target=${localEnv:BASE_ISO_DIR:~/Downloads/iso},type=bind"
-	],
-	"containerEnv": {
-		"BUILD_DIR": "${localEnv:BUILD_DIR:~/.cache/packer}",
-		"BASE_ISO_DIR": "${localEnv:BASE_ISO_DIR:~/Downloads/iso}"
-	},
+	"name": "labvm-framework-dev",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "dev",
+	"workspaceFolder": "/workspace",
 	"customizations": {
 		"vscode": {
 			"extensions": ["hashicorp.packer"]

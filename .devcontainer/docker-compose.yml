@@ -1,0 +1,22 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      # repo root (relative to .devcontainer/ dir)
+      - ..:/workspace:cached
+      # host caches; relocate via BUILD_DIR / BASE_ISO_DIR env vars
+      - ${BUILD_DIR:-${HOME}/.cache/packer}:${BUILD_DIR:-${HOME}/.cache/packer}
+      - ${BASE_ISO_DIR:-${HOME}/Downloads/iso}:${BASE_ISO_DIR:-${HOME}/Downloads/iso}
+      - labvm-packer-plugins:/home/agent/.cache/packer-plugins
+    environment:
+      BUILD_DIR: ${BUILD_DIR:-${HOME}/.cache/packer}
+      BASE_ISO_DIR: ${BASE_ISO_DIR:-${HOME}/Downloads/iso}
+      PACKER_PLUGIN_PATH: /home/agent/.cache/packer-plugins
+    # host KVM passthrough (Linux host only; remove if unavailable -> TCG)
+    devices:
+      - /dev/kvm
+volumes:
+  labvm-packer-plugins:

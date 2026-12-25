@@ -1,6 +1,7 @@
 # Local customizations
 local.*
 *.local.*
+.env
 
 # Distributables
 dist/
