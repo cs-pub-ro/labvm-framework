@@ -46,6 +46,10 @@ DEBUG ?=
 PACKER_DEBUG ?=
 PAUSE ?= $(DEBUG)
 
+# Extra host->guest port forwards for the QEMU user-mode netdev, comma-separated
+# PORT or HOST:GUEST (e.g. '6080,8080:80'); same format as run-qemu.sh EXTRA_FWD
+QEMU_EXTRA_FWD ?=
+
 # Packer invocation arguments
 PACKER ?= packer
 PACKER_ARGS_EXTRA ?=
@@ -55,6 +59,8 @@ PACKER_ARGS ?= -on-error=abort $(ARCH_PACKER_ARGS) $(if $(PACKER_DEBUG),-debug) 
 			   $(call _packer_var,headless,$(HEADLESS_PACKER)) \
 			   $(call _packer_var,qemu_monitor,$(QEMU_MONITOR)) \
 			   $(call _packer_var,qemu_serial,$(QEMU_SERIAL)) \
+			   $(call _packer_var,qemu_ssh_forward,$(SSH_PORT)) \
+			   $(call _packer_var,qemu_extra_fwd,$(QEMU_EXTRA_FWD)) \
 			   $(call _packer_var,ssh_username,$(VM_USER)) \
 			   $(call _packer_var,ssh_password,$(VM_PASSWORD))
 PACKER_ARGS += $(PACKER_ARGS_EXTRA)

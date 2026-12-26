@@ -28,6 +28,8 @@ $(call mk_include_guard,vm_lib_gen_run_qemu)
 -vmrq-vcpus = $(call _def_value,$(vm)-run-qemu-vcpus,$(call _def_value,$(vm)-vcpus,2))
 # <vm>-run-qemu-ssh-port: host port forwarded to guest:22 (defaults to SSH_PORT)
 -vmrq-ssh-port = $(call _def_value,$(vm)-run-qemu-ssh-port,$(SSH_PORT))
+# <vm>-run-qemu-fwd: extra host->guest port forwards, comma-separated PORT or HOST:GUEST
+-vmrq-fwd = $(call _def_value,$(vm)-run-qemu-fwd,$(QEMU_EXTRA_FWD))
 # <vm>-run-qemu-arch: guest architecture (defaults to the framework ARCH)
 -vmrq-arch = $(call _def_value,$(vm)-run-qemu-arch,$(ARCH))
 # <vm>-run-qemu-accel: kvm | tcg | none (default: empty = runner auto-detects)
@@ -60,6 +62,7 @@ $(vm): $(-vm-rule-deps)
 	echo 'MEMORY="$$$${MEMORY:-$(-vmrq-ramsize)}"'; \
 	echo 'CPUS="$$$${CPUS:-$(-vmrq-vcpus)}"'; \
 	$(if $(strip $(-vmrq-ssh-port)),echo 'SSH_FWD="$$$${SSH_FWD:-$(-vmrq-ssh-port)}"';) \
+	$(if $(strip $(-vmrq-fwd)),echo 'EXTRA_FWD="$$$${EXTRA_FWD:-$(-vmrq-fwd)}"';) \
 	$(if $(strip $(VM_USER)),echo 'GUEST_USER="$$$${GUEST_USER:-$(VM_USER)}"';) \
 	$(if $(strip $(-vmrq-accel)),echo 'QEMU_ACCEL="$$$${QEMU_ACCEL:-$(-vmrq-accel)}"';) \
 	$(if $(strip $(-vmrq-machine)),echo 'QEMU_MACHINE="$$$${QEMU_MACHINE:-$(-vmrq-machine)}"';) \

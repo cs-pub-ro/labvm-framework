@@ -9,6 +9,9 @@ variables {
   qemu_firmware = ""
   qemu_unmap = false
   qemu_extra_drive = ""
+  // extra host->guest port forwards, comma/space-separated PORT or HOST:GUEST
+  // (same format as utils/run-qemu.sh EXTRA_FWD)
+  qemu_extra_fwd = ""
 }
 variable "qemu_args" {
   type    = list(list(string))
@@ -41,6 +44,25 @@ locals {
     (var.qemu_monitor == "" ? [] : [["-monitor", "unix:${var.qemu_monitor},server,nowait"]]),
     (var.qemu_serial == "" ? [] : [["-serial", "file:${var.qemu_serial}"]]),
   )
+  // network: user-mode netdev with ssh forward + extra forwards.
+  // Specifying -netdev and -device in qemuargs makes Packer skip its defaults!
+  qemu_extra_fwd_entries = [
+    for f in split(",", replace(var.qemu_extra_fwd, " ", ",")) : trimspace(f)
+    if trimspace(f) != ""
+  ]
+  qemu_netdev_hostfwd = concat(
+    ["hostfwd=tcp::${var.qemu_ssh_forward}-:22"],
+    [
+      for f in local.qemu_extra_fwd_entries :
+      (length(split(":", f)) > 1 ?
+        "hostfwd=tcp::${split(":", f)[0]}-:${split(":", f)[1]}" :
+      "hostfwd=tcp::${f}-:${f}")
+    ]
+  )
+  qemu_netdev_args = [
+    ["-netdev", "user,id=net0,${join(",", local.qemu_netdev_hostfwd)}"],
+    ["-device", "virtio-net-pci,netdev=net0"],
+  ]
   qemu_arch_binary = lookup(lookup(local.qemu_arch_defs, var.arch, {}), "qemu_binary", "")
   qemu_arch_machine_type = lookup(lookup(local.qemu_arch_defs, var.arch, {}), "machine_type", "")
   qemu_arch_firmware = lookup(lookup(local.qemu_arch_defs, var.arch, {}), "firmware", "")
@@ -52,7 +74,8 @@ locals {
     (var.qemu_extra_drive == "" ? [] : [["-drive", var.qemu_extra_drive]]),
     // extra qemu / arch-specific customizations
     lookup(lookup(local.qemu_arch_defs, var.arch, {}), "extra_args", []),
-    local.qemu_console_args, var.qemu_args
+    local.qemu_console_args,
+    local.qemu_netdev_args, var.qemu_args
   )
 
   // definitions
