@@ -12,4 +12,7 @@ List of scripts and their purpose:
   packer). Copied next to an image by `<vm>-type = run-qemu` make targets (see
   `lib/gen_run_qemu.mk`); configurable via its header variables, an optional
   `run-qemu.conf` beside it, environment variables or CLI flags.
+- `completion/labvm.sh`: bash & zsh completion for the framework's generated
+  make targets (via `make -s @targets` / `@vms`) plus a `vm <verb> <vm>`
+  wrapper around `make`; source it from your shell rc.
 

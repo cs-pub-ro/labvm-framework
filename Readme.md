@@ -241,6 +241,34 @@ make base_edit PAUSE=1 DEBUG=1
 make ssh
 ```
 
+### Shell completion & `vm` wrapper
+
+The `@targets` / `@vms` goals print the generated targets / VM IDs one per line.
+A bash & zsh completion script is provided in
+[`utils/completion/labvm.sh`](./utils/completion/labvm.sh) — source it from your
+shell rc (after bash-completion / `compinit`, at the end of `~/.bashrc` or
+`~/.zshrc`):
+
+```sh
+source path-to/vm-framework/utils/completion/labvm.sh
+```
+
+It provides:
+
+- TAB completion for `make` (all generated goals, e.g. `main_clean`,
+  `full_cloud_compact`, ...) inside framework projects; elsewhere the shell's
+  default completion is used untouched;
+- a `vm` wrapper: `vm <verb> <vm> [make args...]` maps to `make <vm>[_<verb>]`
+  (`vm build main` → `make main`, `vm edit main` → `make main_edit`,
+  `vm clean base` → `make base_clean`, `vm cleanbuild main` →
+  `make main_clean main`), plus the globals `vm ssh`, `vm init`, `vm debug`,
+  `vm help`, `vm targets` and `vm vms`; both the verb and the VM name are
+  TAB-completed.
+
+The completion queries `make -s @targets` / `make -s @vms`, caching the result
+per project directory in `$TMPDIR` and refreshing it when a `Makefile` / `*.mk`
+file changes.
+
 ### Target-specific variables
 
 TODO _(there's no shame in that, is it?)_

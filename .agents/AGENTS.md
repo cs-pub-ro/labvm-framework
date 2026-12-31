@@ -68,6 +68,8 @@ utils/run-qemu.sh       standalone qemu runner for built images (template copied
                       next to a qcow2 by `<vm>-type = run-qemu` targets; configurable
                       via header vars / run-qemu.conf / env / CLI, `--readonly`
                       boots with a discarded temporary overlay)
+utils/completion/labvm.sh bash/zsh completion for `make` targets + `vm <verb> <vm>`
+                      wrapper (uses `make -s @targets` / `@vms`; `@help` too)
 example/              working template project (see its Makefile)
 ```
 
