@@ -28,11 +28,12 @@ chpasswd:
    - {name: "$(VM_USER)", password: "$(VM_PASSWORD)", type: text}
 ssh_pwauth: True
 ssh_authorized_keys:
-  - "$(if $(VM_AUTHORIZED_KEYS),$(shell cat $(VM_AUTHORIZED_KEYS) | head -1))"
+  - "$(if $(VM_AUTHORIZED_KEYS),$(shell cat $(VM_AUTHORIZED_KEYS) 2>/dev/null | head -1))"
 
 endef
 
 define vm_cloud_test_rule
+vm_all_targets += $(vm)_test
 .PHONY: $(vm)_test
 $(vm)_test: PAUSE=1
 $(vm)_test: packer-args-extra=-var "use_backing_file=true"

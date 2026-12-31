@@ -218,7 +218,11 @@ utility rules:
 - `<VM>_commit`: commits the edited VM back to its original image;
 - `<VM>_clean`: removes the generated image(s);
 - `ssh`: SSH-es into a running Packer VM (via forwarded port 10022);
-- `@debug-*`: used for debugging framework-generated make rules.
+- `@debug-*`: used for debugging framework-generated make rules;
+- `@help`: prints the goal descriptions (collected from the `#@` annotations in
+  the generated rules);
+- `@targets` / `@vms`: print the generated targets / VM IDs one per line
+  (machine-readable; used by the shell completion).
 
 If Packer complains about the output file existing, you must delete the
 generated VM (either using the `<VM>_clean` rule, or manually), or set the

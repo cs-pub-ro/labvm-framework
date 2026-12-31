@@ -101,6 +101,7 @@ export $(call normalize_id,_VM_VMWARE_DATA__$(vm)):=$$(vmware-prj-template)
 endef
 
 define vm_gen_vmware_rules=
+vm_all_targets += $(vm) $(vm)_clean
 .PHONY: $(vm) $(vm)_clean
 #@ $(vm) VMware project build goal
 $(vm)-vmware-dest-vmdk := $(-vm-dest-dir)/$(-vm-name).vmdk

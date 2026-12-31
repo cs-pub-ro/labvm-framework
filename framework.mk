@@ -68,6 +68,7 @@ endef
 # Macro to generate packer-specific rules
 define vm_gen_packer_rules
 # VM build rules for $(vm)
+vm_all_targets += $(vm) $(vm)_clean $(vm)_edit $(vm)_commit $(vm)_vmdk
 $(vm)-dest-image := $(-vm-dest-image)
 .PHONY: $(vm) $(vm)_clean $(vm)_edit $(vm)_commit
 #@ $(vm) main build goal
@@ -107,8 +108,14 @@ vm_gen_one_target_rules = $(call check-var,vm_gen_$(-vm-type)_rules)$(vm_gen_$(-
 vm_gen_all_target_rules = $(foreach vm,$(build-vms),$(nl)$(vm_gen_one_target_rules))
 vm_eval_all_target_rules = $(foreach vm,$(build-vms),$(eval $(nl)$(vm_gen_one_target_rules)))
 
+# targets always present in every project (used by @targets / completion)
+VM_COMMON_TARGETS ?= _ init ssh @debug @debug-rules @debug-make @targets @vms @help
+
+# list of all generated targets (populated by the rule generator macros)
+vm_all_targets ?=
+
 define vm_gen_common_rules
-.PHONY: _ init ssh
+.PHONY: _ init ssh @targets @vms @help
 _: $(DEFAULT_GOAL)
 init:
 	$(foreach vm,$(INIT_GOAL),packer init "$(-vm-packer-src)";)
@@ -123,7 +130,20 @@ $$(BUILD_DIR)/:
 	mkdir -p "$$@"
 
 endef
-# debugging helper rules
+# target listing helper rules (used by shell completion & `make @help`)
+.PHONY: @targets @vms @help
+#@ @targets list all generated make targets, one per line (used by shell completion)
+@targets:
+	@printf '%s\n' $(sort $(vm_all_targets) $(VM_COMMON_TARGETS))
+
+#@ @vms list the VM IDs (build-vms entries) defined by this project
+@vms:
+	@printf '%s\n' $(build-vms)
+
+#@ @help show the target descriptions (collected from the #@ rule annotations)
+@help:
+	@$(MAKE) --no-print-directory -s @debug-rules 2>/dev/null | sed -n 's/^#@ //p'
+
 define vm_gen_debug_rules
 # debug helpers
 .PHONY: @debug @debug-make @debug-rules

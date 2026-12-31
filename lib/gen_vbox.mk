@@ -102,6 +102,7 @@ endef
 
 # use vm-type = vbox to generate them
 define vm_gen_vbox_rules=
+vm_all_targets += $(vm) $(vm)_clean
 .PHONY: $(vm) $(vm)_clean
 #@ $(vm) VirtualBox project build goal
 $(vm)-vbox-dest-vmdk := $(-vm-dest-dir)/$(-vm-name).vmdk

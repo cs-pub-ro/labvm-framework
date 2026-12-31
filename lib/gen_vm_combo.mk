@@ -7,6 +7,7 @@ include $(FRAMEWORK_DIR)/lib/gen_vmware.mk
 
 # use vm-type = vm-combo to generate them
 define vm_gen_vm-combo_rules=
+vm_all_targets += $(vm) $(vm)_clean
 .PHONY: $(vm) $(vm)_clean
 #@ $(vm) Combo (VBox + VMX) project build goal
 $(vm)-combo-dest-vmdk := $(-vm-dest-dir)/$(-vm-name)_disk.vmdk

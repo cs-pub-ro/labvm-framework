@@ -47,6 +47,7 @@ $(call mk_include_guard,vm_lib_gen_run_qemu)
 
 # yeah, too much $$$$ valuables $$$$ in here ;)) 
 define vm_gen_run-qemu_rules
+vm_all_targets += $(vm) $(vm)_clean
 .PHONY: $(vm) $(vm)_clean
 #@ $(vm) generate a qemu runner script (run-qemu.sh) next to the built image
 $(vm): $(-vm-rule-deps)

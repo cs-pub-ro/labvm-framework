@@ -12,6 +12,7 @@ export ZEROFREE_PART_NUM
 
 # Usage: YOUR_VM-extra-rules += $(_vm_compact_rule)
 define vm_zerofree_rule
+vm_all_targets += $(vm)_compact $(vm)_zerofree
 .PHONY: $(vm)_compact $(vm)_zerofree
 $(vm)_zerofree: $(vm)_compact
 $(vm)_compact:
