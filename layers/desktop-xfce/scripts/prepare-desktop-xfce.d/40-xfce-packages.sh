@@ -26,10 +26,18 @@ XFCE4_PACKAGES=(
 
 pkg_install --no-install-recommends "${XFCE4_PACKAGES[@]}"
 
-# we also need a browser
-if [[ "$DISTRO_ID" == "debian" ]]; then FIREFOX_PKG=firefox-esr; fi
-FIREFOX_PKG=${FIREFOX_PKG:-firefox}
-pkg_install "$FIREFOX_PKG"
+# Browser package: default firefox-esr on Debian, firefox elsewhere.
+# Explicitly set VM_XFCE_BROWSER= (empty, but set) to skip installing a browser.
+if [[ -z "${VM_XFCE_BROWSER+x}" ]]; then
+    if [[ "$DISTRO_ID" == "debian" ]]; then
+        VM_XFCE_BROWSER=firefox-esr
+    else
+        VM_XFCE_BROWSER=firefox
+    fi
+fi
+if [[ -n "$VM_XFCE_BROWSER" ]]; then
+    pkg_install "$VM_XFCE_BROWSER"
+fi
 
 # install lightdm session manager
 pkg_install --no-install-recommends lightdm
